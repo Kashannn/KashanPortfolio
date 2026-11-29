@@ -225,32 +225,67 @@ function About() {
                 Experience
               </h2>
               <div className="space-y-8">
-                <div className="border-l-4 border-green-500 pl-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                    Freelance & Project-Based Flutter Developer
+                <div className="border-l-4 border-purple-500 pl-6">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                    Team Lead Flutter
                   </h3>
-                  <p className="text-green-600 font-medium mb-2">
-                    Remote · Client Projects
+                  <p className="text-purple-600 font-medium mb-1">
+                    Softenium · Full-time
                   </p>
-                  <p className="text-gray-600 mb-2">January 2024 – Present</p>
+                  <p className="text-gray-500 text-sm mb-2">
+                    Jul 2023 – Present · 3 yrs 5 mos · Islamabad, Pakistan · On-site
+                  </p>
                   <ul className="text-gray-600 text-sm space-y-1">
-                    <li>• End-to-end Flutter apps: social, travel, AI & e-commerce</li>
-                    <li>• Stripe, Socket.IO, Google Maps & Firebase integrations</li>
-                    <li>• Currently building LoopedIn with Clean Architecture + BLoC</li>
+                    <li>• Building high-performance cross-platform mobile apps using Flutter &amp; Dart</li>
+                    <li>• Firebase integration, REST APIs, and scalable state management (Provider, GetX, BLoC)</li>
+                    <li>• Delivering secure, user-friendly solutions with MVVM/MVC architectures</li>
+                    <li>• Skilled in payment integration, AI features, and location-based services</li>
+                    <li>• Collaborating remotely with global teams to ship innovative products on time</li>
                   </ul>
                 </div>
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                    Flutter Developer
+
+                <div className="border-l-4 border-green-500 pl-6">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                    Mobile Application Developer
                   </h3>
-                  <p className="text-blue-600 font-medium mb-2">
-                    Terabit IT, Phase 7, Bahria Town, Rawalpindi
+                  <p className="text-green-600 font-medium mb-1">
+                    Upwork · Self-employed
                   </p>
-                  <p className="text-gray-600 mb-2">January 2024 – December 2025</p>
+                  <p className="text-gray-500 text-sm mb-2">
+                    Jan 2023 – Present · 3 yrs 11 mos · Islamabad, Pakistan · Remote
+                  </p>
                   <ul className="text-gray-600 text-sm space-y-1">
-                    <li>• Firebase & Laravel backend integrations</li>
-                    <li>• Task management, quizzes, and retail systems</li>
-                    <li>• Intuitive UI focused on usability and engagement</li>
+                    <li>• End-to-end Mobile Application Development &amp; Mobile Solutions for global clients</li>
+                    <li>• Cross-platform Flutter apps across social, travel, AI, and e-commerce</li>
+                    <li>• Stripe, Socket.IO, Google Maps &amp; Firebase integrations (including LoopedIn with Clean Architecture + BLoC)</li>
+                  </ul>
+                </div>
+
+                <div className="border-l-4 border-indigo-500 pl-6">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                    Senior Flutter Developer
+                  </h3>
+                  <p className="text-indigo-600 font-medium mb-1">
+                    Zencloud Technologies · Full-time
+                  </p>
+                  <p className="text-gray-500 text-sm mb-2">
+                    Nov 2025 – Aug 2026 · 10 mos · Islamabad, Pakistan · On-site
+                  </p>
+                </div>
+
+                <div className="border-l-4 border-blue-500 pl-6">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                    Software Engineer &amp; Flutter Developer
+                  </h3>
+                  <p className="text-blue-600 font-medium mb-1">
+                    TeraBit IT · Full-time (2 yrs 1 mo)
+                  </p>
+                  <p className="text-gray-500 text-sm mb-2">
+                    Dec 2023 – Dec 2025 · Islamabad, Pakistan · On-site
+                  </p>
+                  <ul className="text-gray-600 text-sm space-y-1">
+                    <li>• <strong>Software Engineer (Jan 2024 – Dec 2025 · 2 yrs):</strong> Designed and developed high-performance mobile applications using Flutter with Firebase and Laravel backends, real-time data management, secure authentication, and efficient API communication</li>
+                    <li>• <strong>Flutter Developer (Dec 2023 – Dec 2025 · 2 yrs 1 mo):</strong> Created professional mobile applications for both iOS and Android platforms</li>
                   </ul>
                 </div>
               </div>
