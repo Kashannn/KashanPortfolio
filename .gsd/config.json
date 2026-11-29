@@ -1,0 +1,13 @@
+{
+  "project": "KashanPortfolio",
+  "mode": "spec-driven",
+  "workflow": {
+    "auto_update_state": true,
+    "require_verification": true
+  },
+  "paths": {
+    "root": ".",
+    "src": "src",
+    "public": "public"
+  }
+}

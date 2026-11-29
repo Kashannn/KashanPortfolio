@@ -100,7 +100,10 @@ function Home() {
                                 transition={{ delay: 0.6, duration: 0.8 }}
                                 className="text-2xl lg:text-3xl font-semibold"
                             >
-                                <span className="text-blue-400">Flutter Developer</span>
+                                <span className="text-blue-400">Senior Flutter Developer</span>
+                                <span className="text-gray-400 text-lg lg:text-xl font-normal block sm:inline sm:ml-3">
+                                    • 4+ Years Experience • Team Lead
+                                </span>
                             </motion.h2>
 
                             {/* Description */}
@@ -108,12 +111,34 @@ function Home() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.8, duration: 0.8 }}
-                                className="text-lg text-gray-300 leading-relaxed max-w-xl"
+                                className="text-base lg:text-lg text-gray-300 leading-relaxed max-w-2xl"
                             >
-                                Skilled Software Engineer with 2+ years of experience in Flutter development, 
-                                dedicated to building high-performance, cross-platform mobile applications with 
-                                seamless user experiences.
+                                Senior Flutter Developer with 4 years of hands-on experience building and releasing 
+                                production apps for Android and iOS. My work covers Clean Architecture with BLoC, 
+                                Provider, and GetX, REST API integration, secure authentication, and device features 
+                                such as Bluetooth, location, and push notifications. I have built offline access with 
+                                local storage (SQLite3), real-time sync with Firebase and Socket.IO, and AI features 
+                                using OpenAI speech and text models. I currently lead a Flutter team, with 9 of my 
+                                apps live on the App Store and Google Play.
                             </motion.p>
+
+                            {/* Quick Highlights */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 15 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.9, duration: 0.8 }}
+                                className="flex flex-wrap gap-3 pt-1"
+                            >
+                                <span className="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blue-500/15 text-blue-300 border border-blue-400/25">
+                                    4 Years Production Experience
+                                </span>
+                                <span className="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-purple-500/15 text-purple-300 border border-purple-400/25">
+                                    9 Live Apps (App Store &amp; Google Play)
+                                </span>
+                                <span className="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">
+                                    Flutter Team Lead
+                                </span>
+                            </motion.div>
 
                             {/* Buttons */}
                             <motion.div 

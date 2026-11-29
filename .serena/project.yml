@@ -1,0 +1,18 @@
+# Serena Project Configuration
+# Docs: https://oraios.github.io/serena/
+
+project_name: "KashanPortfolio"
+languages:
+  - typescript
+encoding: "utf-8"
+ignore_all_files_in_gitignore: true
+ignored_paths:
+  - node_modules
+  - dist
+  - graphify-out
+read_only: false
+
+initial_prompt: |
+  This is KashanPortfolio, a React 18 + Vite 6 + Tailwind CSS + Framer Motion
+  portfolio website for Kashan Ashraf (Flutter Developer).
+  Read `README.md` and `.serena/memories/project_overview.md` for full context.
