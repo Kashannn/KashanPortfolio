@@ -29,7 +29,7 @@ function Home() {
                     description: "Location-based social networking and event discovery with real-time chat, Stripe ticketing, short-form video, and Google Maps proximity features.",
                     tech: "Flutter, BLoC, Socket.IO, Stripe, Firebase",
                     period: "November 2025 – Present",
-                    image: "/assets/loopedin/loopedin_8.png",
+                    image: "/loopedin/cover.png",
                     gradient: "from-fuchsia-500 to-cyan-500"
                 },
                 {

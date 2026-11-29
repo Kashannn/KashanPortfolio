@@ -17,7 +17,7 @@ function About() {
         "Google Maps proximity discovery"
       ],
       tech: "Flutter, Dart, BLoC, Socket.IO, Stripe, Firebase",
-      image: "/assets/loopedin/loopedin_8.png",
+      image: "/loopedin/cover.png",
       gradient: "from-fuchsia-500 to-cyan-500",
       status: "In Progress"
     },
@@ -172,10 +172,12 @@ function About() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
           >
-            As a skilled Software Engineer with over 4 years of experience in Flutter development, 
-            I am dedicated to delivering high-performance, cross-platform mobile applications. 
-            My expertise spans the Flutter framework, state management with Provider, GetX and BLoC, 
-            and both MVVM and Clean Architecture patterns to keep apps scalable, maintainable, and fast.
+            I'm a Senior Flutter Developer with 4 years of experience building and shipping mobile apps 
+            for Android and iOS. I enjoy turning complex ideas into clean, dependable products using 
+            BLoC, Provider and GetX with Clean Architecture and MVVM. Over the years, I have worked on 
+            Bluetooth hardware controls, offline SQLite3 storage, live chat with Socket.IO, payment flows 
+            and OpenAI voice features, and I currently lead a Flutter team with nine apps live on the 
+            App Store and Google Play.
           </motion.p>
         </div>
       </motion.section>
@@ -188,41 +190,45 @@ function About() {
         viewport={{ once: true }}
         className="py-16 px-4"
       >
-        <div className="container mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Education */}
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-lg shadow-xl p-8"
-            >
-              <h2 className="text-3xl font-bold text-gray-800 mb-6">
-                Education
-              </h2>
-              <div className="border-l-4 border-blue-500 pl-6">
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                  Software Engineering
-                </h3>
-                <p className="text-blue-600 font-medium mb-2">
-                  Riphah International University Islamabad
+        <div className="container mx-auto space-y-8">
+          {/* Education Horizontal Row */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            viewport={{ once: true }}
+            className="bg-white rounded-lg shadow-xl p-6 sm:p-8"
+          >
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-l-4 border-blue-500 pl-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">
+                  Education
                 </p>
-                <p className="text-gray-600 mb-2">CGPA: 3.2</p>
-                <p className="text-gray-500 text-sm">Graduated: July 2023</p>
+                <h2 className="text-2xl font-bold text-gray-800">
+                  Software Engineering
+                </h2>
+                <p className="text-gray-600 font-medium">
+                  Riphah International University, Islamabad
+                </p>
               </div>
-            </motion.div>
+              <div className="md:text-right">
+                <span className="inline-block bg-blue-50 text-blue-700 font-semibold text-sm px-4 py-2 rounded-full">
+                  Graduated: July 2023
+                </span>
+              </div>
+            </div>
+          </motion.div>
 
-            {/* Experience */}
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-lg shadow-xl p-8"
-            >
-              <h2 className="text-3xl font-bold text-gray-800 mb-6">
-                Experience
+          {/* Experience */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            viewport={{ once: true }}
+            className="bg-white rounded-lg shadow-xl p-8"
+          >
+            <h2 className="text-3xl font-bold text-gray-800 mb-6">
+              Experience
               </h2>
               <div className="space-y-8">
                 <div className="border-l-4 border-purple-500 pl-6">
@@ -290,7 +296,6 @@ function About() {
                 </div>
               </div>
             </motion.div>
-          </div>
         </div>
       </motion.section>
 

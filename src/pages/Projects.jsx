@@ -12,7 +12,7 @@ function Projects() {
       category: "social",
       period: "November 2025 – Present",
       description: "Location-based social networking and event discovery with real-time Socket.IO chat, Stripe ticketing, short-form video, and Google Maps proximity features.",
-      image: "/assets/loopedin/loopedin_8.png",
+      image: "/loopedin/cover.png",
       gradient: "from-fuchsia-500 to-cyan-500",
       features: [
         "1:1 & group chat with reactions",
