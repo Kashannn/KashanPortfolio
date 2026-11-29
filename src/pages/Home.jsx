@@ -101,9 +101,6 @@ function Home() {
                                 className="text-2xl lg:text-3xl font-semibold"
                             >
                                 <span className="text-blue-400">Senior Flutter Developer</span>
-                                <span className="text-gray-400 text-lg lg:text-xl font-normal block sm:inline sm:ml-3">
-                                    • 4+ Years Experience • Team Lead
-                                </span>
                             </motion.h2>
 
                             {/* Description */}
@@ -113,13 +110,13 @@ function Home() {
                                 transition={{ delay: 0.8, duration: 0.8 }}
                                 className="text-base lg:text-lg text-gray-300 leading-relaxed max-w-2xl"
                             >
-                                Senior Flutter Developer with 4 years of hands-on experience building and releasing 
+                                Senior Flutter developer with 4 years of experience building and releasing 
                                 production apps for Android and iOS. My work covers Clean Architecture with BLoC, 
-                                Provider, and GetX, REST API integration, secure authentication, and device features 
-                                such as Bluetooth, location, and push notifications. I have built offline access with 
-                                local storage (SQLite3), real-time sync with Firebase and Socket.IO, and AI features 
-                                using OpenAI speech and text models. I currently lead a Flutter team, with 9 of my 
-                                apps live on the App Store and Google Play.
+                                Provider and GetX, REST API integration, secure authentication, and device features 
+                                like Bluetooth, location and push notifications. I have built offline access using 
+                                SQLite3, live data sync with Firebase and Socket.IO, and AI features using OpenAI 
+                                speech and text models. I currently lead a Flutter team, and nine of my apps are 
+                                live on the App Store and Google Play.
                             </motion.p>
 
                             {/* Quick Highlights */}
