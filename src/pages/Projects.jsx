@@ -7,10 +7,28 @@ function Projects() {
   
   const projects = [
     {
+      id: 7,
+      title: "LoopedIn",
+      category: "social",
+      period: "November 2025 – Present",
+      description: "Location-based social networking and event discovery with real-time Socket.IO chat, Stripe ticketing, short-form video, and Google Maps proximity features.",
+      image: "/assets/loopedin/loopedin_8.png",
+      gradient: "from-fuchsia-500 to-cyan-500",
+      features: [
+        "1:1 & group chat with reactions",
+        "Stripe event ticketing & payouts",
+        "Short-form video module",
+        "Maps-based proximity discovery"
+      ],
+      tech: ["Flutter", "BLoC", "Socket.IO", "Stripe", "Firebase"],
+      status: "In Progress",
+      link: "#"
+    },
+    {
       id: 1,
       title: "Global Connect",
       category: "social",
-      period: "June–August 2025",
+      period: "June–November 2025",
       description: "A cross-platform mobile application connecting travelers worldwide through location-based networking and cultural exchange.",
       image: "/Global Connect Cover.png",
       gradient: "from-blue-500 to-cyan-500",
@@ -230,7 +248,9 @@ function Projects() {
                   <img 
                     src={project.image} 
                     alt={project.title}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    className={`w-full h-full hover:scale-105 transition-transform duration-300 ${
+                      project.image.includes('loopedin') ? 'object-cover object-top' : 'object-cover'
+                    }`}
                     onError={(e) => {
                       e.target.style.display = 'none';
                       e.target.nextElementSibling.style.display = 'flex';
@@ -255,7 +275,11 @@ function Projects() {
                     <h3 className="text-xl font-bold text-gray-800 leading-tight">
                       {project.title}
                     </h3>
-                    <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                    <span className={`text-xs px-2 py-1 rounded-full ${
+                      project.status === 'In Progress'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-green-100 text-green-800'
+                    }`}>
                       {project.status}
                     </span>
                   </div>

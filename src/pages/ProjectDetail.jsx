@@ -11,11 +11,93 @@ function ProjectDetail() {
   const [imageError, setImageError] = useState(false)
 
   const projectsData = {
+    '7': {
+      id: 7,
+      title: "LoopedIn - Social & Events Platform",
+      category: "Social Networking",
+      period: "November 2025 – Present",
+      status: "In Progress",
+      overview: "LoopedIn is a location-based social networking and event discovery platform built with Flutter and BLoC. It combines real-time messaging, event ticketing with Stripe, short-form video, and Google Maps proximity features into one polished mobile experience — led end-to-end with Clean Architecture, Repository Pattern, GetIt DI, and Sentry monitoring.",
+      challenge: "Shipping a production-ready social product that handles real-time chat at scale, secure payments with host payouts, media-heavy short video uploads, and location-based discovery — all while keeping the codebase maintainable under Clean Architecture.",
+      solution: "Engineered Socket.IO chat with 1:1, group messaging, typing indicators, reactions, and read receipts. Built Stripe-powered event ticketing and host payouts, a short-form video module with recording/trimming and cached playback, and Google Maps + Geolocator for proximity-based discovery. Applied Clean Architecture with Repository Pattern, GetIt DI, and Sentry for production monitoring.",
+      image: "/assets/loopedin/loopedin_8.png",
+      gradient: "from-fuchsia-500 to-cyan-500",
+      gallery: [
+        "/assets/loopedin/loopedin_1.png",
+        "/assets/loopedin/loopedin_2.png",
+        "/assets/loopedin/loopedin_3.png",
+        "/assets/loopedin/loopedin_8.png",
+        "/assets/loopedin/loopedin_15.png",
+        "/assets/loopedin/loopedin_9.png",
+        "/assets/loopedin/loopedin_10.png",
+        "/assets/loopedin/loopedin_14.png",
+        "/assets/loopedin/loopedin_12.png",
+        "/assets/loopedin/loopedin_7.png",
+        "/assets/loopedin/loopedin_11.png",
+        "/assets/loopedin/loopedin_13.png",
+        "/assets/loopedin/loopedin_4.png",
+        "/assets/loopedin/loopedin_5.png",
+        "/assets/loopedin/loopedin_6.png"
+      ],
+      features: [
+        {
+          title: "Real-Time Chat System",
+          description: "Socket.IO powered 1:1 and group chats with typing indicators, reactions, and read receipts"
+        },
+        {
+          title: "Event Ticketing & Stripe",
+          description: "Full ticketing flow with Stripe payments and host payout workflows"
+        },
+        {
+          title: "Short-Form Video Module",
+          description: "Recording, trimming, optimized media uploads, and cached playback"
+        },
+        {
+          title: "Proximity Discovery",
+          description: "Google Maps and Geolocator for nearby users and event discovery"
+        },
+        {
+          title: "Clean Architecture",
+          description: "Repository Pattern, Dependency Injection with GetIt, and Sentry monitoring"
+        },
+        {
+          title: "BLoC State Management",
+          description: "Scalable, testable Flutter architecture for complex social product flows"
+        }
+      ],
+      tech: [
+        { name: "Flutter & Dart", description: "Cross-platform mobile development for iOS and Android" },
+        { name: "BLoC", description: "Predictable state management for complex feature modules" },
+        { name: "Socket.IO", description: "Real-time messaging infrastructure" },
+        { name: "Stripe", description: "Payments, ticketing, and host payout integrations" },
+        { name: "Firebase", description: "Backend services, auth, and supporting infrastructure" },
+        { name: "Google Maps API", description: "Location-based discovery and proximity features" }
+      ],
+      achievements: [
+        "Led end-to-end development of a confidential social & events platform",
+        "Shipped real-time chat with production-grade Socket.IO features",
+        "Integrated Stripe ticketing and host payout workflows",
+        "Built short-form video pipeline with optimized uploads and caching",
+        "Applied Clean Architecture with GetIt DI and Sentry monitoring"
+      ],
+      testimonials: [
+        {
+          name: "Product Stakeholder",
+          role: "LoopedIn",
+          comment: "Kashan led the Flutter delivery with strong architecture decisions and reliable real-time features."
+        },
+        {
+          name: "Engineering Peer",
+          role: "Mobile Team",
+          comment: "Clean Architecture, BLoC, and Socket.IO were implemented thoughtfully for a complex social product."
+        }
+      ]
+    },
     '1': {
       id: 1,
       title: "Global Connect - Social Networking App",
       category: "Social Networking",
-      period: "June–August 2025",
+      period: "June–November 2025",
       status: "Completed",
       overview: "Global Connect is a revolutionary cross-platform mobile application built with Flutter, designed to connect travelers worldwide and foster cultural exchange through location-based networking. This Social Networking and Travel Companion App creates meaningful connections between travelers, locals, and cultural enthusiasts across the globe.",
       challenge: "Creating a seamless real-time networking experience that works across different cultures, languages, and time zones while maintaining user privacy and safety. The main challenge was building a robust location-based system that could handle high traffic, provide instant connections, and ensure secure cultural exchanges.",
@@ -477,7 +559,11 @@ function ProjectDetail() {
               transition={{ delay: 0.2, duration: 0.6 }}
             >
               <div className="flex items-center gap-4 mb-4">
-                <span className="bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full font-medium">
+                <span className={`text-sm px-3 py-1 rounded-full font-medium ${
+                  project.status === 'In Progress'
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-green-100 text-green-800'
+                }`}>
                   {project.status}
                 </span>
                 <span className="text-gray-500 text-sm">{project.category}</span>
@@ -512,12 +598,16 @@ function ProjectDetail() {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="relative"
             >
-              <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+              <div className={`relative rounded-2xl overflow-hidden shadow-2xl ${
+                project.image.includes('loopedin') ? 'h-[520px] bg-[#0B0E14]' : 'h-96'
+              }`}>
                 <img 
                   src={project.image} 
                   alt={project.title}
                   className={`w-full h-full transition-opacity duration-500 ${
-                    project.image.includes('Master EM') || project.image.includes('cv app') || project.image.includes('LookBook') || project.image.includes('Arny') 
+                    project.image.includes('loopedin')
+                      ? 'object-contain bg-[#0B0E14]'
+                      : project.image.includes('Master EM') || project.image.includes('cv app') || project.image.includes('LookBook') || project.image.includes('Arny') 
                       ? 'object-contain bg-gray-50' 
                       : 'object-cover'
                   }`}
@@ -638,7 +728,11 @@ function ProjectDetail() {
                 </div>
               </div>
             ) : (
-              <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-xl">
+              <div className={`relative rounded-2xl overflow-hidden shadow-xl ${
+                project.gallery[selectedImage].includes('loopedin')
+                  ? 'h-[560px] lg:h-[640px] bg-[#0B0E14]'
+                  : 'h-96 lg:h-[500px]'
+              }`}>
                 {imageLoading && (
                   <div className="absolute inset-0 flex items-center justify-center bg-gray-100 rounded-2xl z-10">
                     <div className="text-center">
@@ -655,7 +749,9 @@ function ProjectDetail() {
                   src={project.gallery[selectedImage]} 
                   alt={`${project.title} - Image ${selectedImage + 1}`}
                   className={`w-full h-full transition-opacity duration-300 ${
-                    project.gallery[selectedImage].includes('cv app') 
+                    project.gallery[selectedImage].includes('loopedin')
+                      ? 'object-contain bg-[#0B0E14]'
+                      : project.gallery[selectedImage].includes('cv app') 
                       ? 'object-contain bg-gray-50' 
                       : 'object-cover'
                   } ${imageLoading ? 'opacity-0' : 'opacity-100'}`}
@@ -683,6 +779,30 @@ function ProjectDetail() {
                     <p className="text-lg font-medium">Project Screenshot {selectedImage + 1}</p>
                   </div>
                 </div>
+                {project.gallery[selectedImage].includes('loopedin') && project.gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous screenshot"
+                      onClick={() => setSelectedImage((prev) => (prev - 1 + project.gallery.length) % project.gallery.length)}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-slate-900 shadow-lg flex items-center justify-center"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next screenshot"
+                      onClick={() => setSelectedImage((prev) => (prev + 1) % project.gallery.length)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-slate-900 shadow-lg flex items-center justify-center"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </div>

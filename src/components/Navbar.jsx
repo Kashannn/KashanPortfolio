@@ -21,8 +21,13 @@ function Navbar() {
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">KA</span>
+            <div className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-blue-500/30 shadow-sm">
+              <img
+                src="/profile.png"
+                alt="Kashan Ashraf"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: 'center 18%' }}
+              />
             </div>
             <span className="text-xl font-bold text-gray-800">Kashan Ashraf</span>
           </div>

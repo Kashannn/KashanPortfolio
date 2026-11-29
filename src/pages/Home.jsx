@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import ShowcaseCarousel from '../components/ShowcaseCarousel'
+import LoopedInCarousel from '../components/LoopedInCarousel'
 
 function Home() {
     const [projects, setProjects] = useState([])
@@ -22,11 +24,20 @@ function Home() {
         setTimeout(() => {
             const featuredProjects = [
                 {
+                    id: 7,
+                    title: "LoopedIn - Social & Events Platform",
+                    description: "Location-based social networking and event discovery with real-time chat, Stripe ticketing, short-form video, and Google Maps proximity features.",
+                    tech: "Flutter, BLoC, Socket.IO, Stripe, Firebase",
+                    period: "November 2025 – Present",
+                    image: "/assets/loopedin/loopedin_8.png",
+                    gradient: "from-fuchsia-500 to-cyan-500"
+                },
+                {
                     id: 1,
                     title: "Global Connect - Social Networking App",
                     description: "A cross-platform mobile application connecting travelers worldwide through location-based networking and cultural exchange.",
                     tech: "Flutter, Firebase, API",
-                    period: "June–August 2025",
+                    period: "June–November 2025",
                     image: "/Global Connect Cover.png",
                     gradient: "from-blue-500 to-cyan-500"
                 },
@@ -38,20 +49,11 @@ function Home() {
                     period: "March–June 2025",
                     image: "/Arny App Cover.png",
                     gradient: "from-purple-500 to-pink-500"
-                },
-                {
-                    id: 3,
-                    title: "Master EM - Educational App",
-                    description: "Educational platform for content management with quiz systems, offline access, and Firebase integration.",
-                    tech: "Flutter, Firebase",
-                    period: "January–March 2025",
-                    image: "/MasterEmCover.jpeg",
-                    gradient: "from-green-500 to-emerald-500"
                 }
             ]
             setProjects(featuredProjects)
             setLoading(false)
-        }, 1000)
+        }, 600)
     }, [])
 
     return (
@@ -259,23 +261,27 @@ function Home() {
                                     <img 
                                         src="/profile.png" 
                                         alt="Kashan Ashraf" 
-                                        className="w-full h-full object-cover scale-110"
+                                        className="w-full h-full object-cover"
                                         style={{
-                                            objectPosition: 'center -15%',
+                                            objectPosition: 'center 18%',
                                             transition: 'opacity 0.3s ease-in-out'
                                         }}
                                         onLoad={(e) => {
                                             e.target.style.opacity = '1';
-                                            e.target.nextElementSibling.style.display = 'none';
+                                            if (e.target.nextElementSibling) {
+                                                e.target.nextElementSibling.style.display = 'none';
+                                            }
                                         }}
                                         onError={(e) => {
                                             e.target.style.display = 'none';
-                                            e.target.nextElementSibling.style.display = 'flex';
+                                            if (e.target.nextElementSibling) {
+                                                e.target.nextElementSibling.style.display = 'flex';
+                                            }
                                         }}
                                     />
                                     <div 
                                         className="absolute inset-0 w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center"
-                                        style={{ display: 'flex' }}
+                                        style={{ display: 'none' }}
                                     >
                                         <span className="text-white text-5xl lg:text-6xl font-bold">KA</span>
                                     </div>
@@ -288,7 +294,7 @@ function Home() {
                                     transition={{ delay: 1.0, duration: 0.5 }}
                                     className="absolute -top-2 -right-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg"
                                 >
-                                    Flutter Expert
+                                    4+ Years Exp
                                 </motion.div>
 
                                 {/* Decorative Elements */}
@@ -307,6 +313,29 @@ function Home() {
                     </div>
                 </div>
             </motion.section>
+
+            {/* Quick stats */}
+            <section className="py-10 px-4 bg-slate-950 border-y border-white/5">
+                <div className="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    {[
+                        { value: '4+', label: 'Years Experience' },
+                        { value: '10+', label: 'Apps Delivered' },
+                        { value: 'iOS & Android', label: 'Cross-Platform' },
+                        { value: 'Open', label: 'For New Projects' },
+                    ].map((stat) => (
+                        <div key={stat.label}>
+                            <p className="text-2xl md:text-3xl font-bold text-white">{stat.value}</p>
+                            <p className="text-sm text-gray-400 mt-1">{stat.label}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            {/* LoopedIn product screens — swipe */}
+            <LoopedInCarousel />
+
+            {/* UI Showcase Swipe Carousel */}
+            <ShowcaseCarousel />
 
             {/* Skills Section */}
             <motion.section 
@@ -349,8 +378,8 @@ function Home() {
                                 color: "bg-green-100"
                             },
                             {
-                                title: "Tools",
-                                skills: "Firebase, Android Studio, Git",
+                                title: "State & Architecture",
+                                skills: "BLoC, GetX, Provider, MVVM, Clean Arch",
                                 icon: (
                                     <svg className="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
@@ -360,7 +389,7 @@ function Home() {
                             },
                             {
                                 title: "Specialties",
-                                skills: "API Integration, Payment Systems, AI",
+                                skills: "Stripe, Socket.IO, Maps, AI, Firebase",
                                 icon: (
                                     <svg className="w-8 h-8 text-yellow-600" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -397,17 +426,35 @@ function Home() {
                 viewport={{ once: true }}
                 className="py-16 px-4"
             >
-                <div className="container mx-auto">
+                <div className="container mx-auto space-y-6">
                     <motion.div 
                         whileHover={{ scale: 1.02 }}
                         className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-8 text-white text-center"
                     >
-                        <h2 className="text-3xl font-bold mb-4">Currently at Terabit IT</h2>
-                        <p className="text-xl mb-6">Flutter Developer | January 2024 - Present</p>
+                        <p className="text-sm uppercase tracking-widest opacity-80 mb-2">Experience</p>
+                        <h2 className="text-3xl font-bold mb-4">Flutter Developer @ Terabit IT</h2>
+                        <p className="text-xl mb-6">January 2024 – December 2025 · Rawalpindi</p>
                         <p className="text-lg opacity-90 max-w-3xl mx-auto">
-                            Designing and developing high-performance mobile applications, integrating Firebase and Laravel backends, 
-                            building task management systems, quizzes, and retail applications with exceptional user experiences.
+                            Designed and shipped high-performance Flutter apps with Firebase and Laravel backends — 
+                            task management, quizzes, retail systems, and polished client-facing products.
                         </p>
+                    </motion.div>
+                    <motion.div 
+                        whileHover={{ scale: 1.01 }}
+                        className="bg-white border border-slate-200 rounded-xl p-8 text-center shadow-md"
+                    >
+                        <h3 className="text-2xl font-bold text-gray-800 mb-2">Freelance & Product Work</h3>
+                        <p className="text-blue-600 font-medium mb-4">January 2024 – Present</p>
+                        <p className="text-gray-600 max-w-3xl mx-auto mb-6">
+                            Building end-to-end Flutter products for clients — travel, social, e-commerce, AI assistants, 
+                            payments, and maps. Currently leading LoopedIn with real-time chat, Stripe, and location features.
+                        </p>
+                        <Link
+                            to="/contact"
+                            className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-lg transition"
+                        >
+                            Available for hire — Let&apos;s talk
+                        </Link>
                     </motion.div>
                 </div>
             </motion.section>
@@ -455,7 +502,11 @@ function Home() {
                                         <img 
                                             src={project.image} 
                                             alt={project.title}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                            className={`w-full h-full group-hover:scale-105 transition-transform duration-300 ${
+                                                project.image.includes('loopedin')
+                                                    ? 'object-cover object-top'
+                                                    : 'object-cover'
+                                            }`}
                                             onError={(e) => {
                                                 e.target.style.display = 'none';
                                                 e.target.nextElementSibling.style.display = 'flex';

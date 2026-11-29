@@ -5,8 +5,8 @@ function ScrollToTop() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    // Scroll to top whenever the pathname changes
-    window.scrollTo(0, 0)
+    // Only jump to top on real route changes — never fight user scroll
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
   }, [pathname])
 
   // This component doesn't render anything

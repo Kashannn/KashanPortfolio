@@ -5,10 +5,27 @@ import { Link } from 'react-router-dom'
 function About() {
   const projects = [
     {
+      id: 7,
+      title: "LoopedIn",
+      category: "Social Networking",
+      period: "November 2025 – Present",
+      description: "Location-based social networking and event discovery platform with real-time chat, Stripe ticketing, short-form video, and proximity-based discovery.",
+      features: [
+        "Socket.IO chat with reactions and read receipts",
+        "Stripe payments and host payout workflows",
+        "Short-form video with cached playback",
+        "Google Maps proximity discovery"
+      ],
+      tech: "Flutter, Dart, BLoC, Socket.IO, Stripe, Firebase",
+      image: "/assets/loopedin/loopedin_8.png",
+      gradient: "from-fuchsia-500 to-cyan-500",
+      status: "In Progress"
+    },
+    {
       id: 1,
       title: "Global Connect",
       category: "Social Networking",
-      period: "June–August 2025",
+      period: "June–November 2025",
       description: "A cross-platform mobile application built with Flutter, designed to connect travelers worldwide and foster cultural exchange through location-based networking.",
       features: [
         "Location-based traveler discovery via interactive map",
@@ -129,6 +146,7 @@ function About() {
                 src="/profile.png" 
                 alt="Kashan Ashraf" 
                 className="w-full h-full object-cover"
+                style={{ objectPosition: 'center 18%' }}
                 onError={(e) => {
                   // Fallback to gradient avatar if image fails to load
                   e.target.style.display = 'none';
@@ -154,10 +172,10 @@ function About() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
           >
-            As a skilled Software Engineer with over 2 years of experience in Flutter development, 
+            As a skilled Software Engineer with over 4 years of experience in Flutter development, 
             I am dedicated to delivering high-performance, cross-platform mobile applications. 
-            My expertise spans leveraging the Flutter framework, utilizing state management solutions 
-            such as Provider, GETX and Bloc, and implementing both MVVM and MVC architectures to optimize app performance.
+            My expertise spans the Flutter framework, state management with Provider, GetX and BLoC, 
+            and both MVVM and Clean Architecture patterns to keep apps scalable, maintainable, and fast.
           </motion.p>
         </div>
       </motion.section>
@@ -195,7 +213,7 @@ function About() {
               </div>
             </motion.div>
 
-            {/* Current Role */}
+            {/* Experience */}
             <motion.div 
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -204,22 +222,37 @@ function About() {
               className="bg-white rounded-lg shadow-xl p-8"
             >
               <h2 className="text-3xl font-bold text-gray-800 mb-6">
-                Current Role
+                Experience
               </h2>
-              <div className="border-l-4 border-green-500 pl-6">
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                  Flutter Developer
-                </h3>
-                <p className="text-green-600 font-medium mb-2">
-                  Terabit IT, Phase 7, Bahria Town, Rawalpindi
-                </p>
-                <p className="text-gray-600 mb-2">January 2024 - Present</p>
-                <ul className="text-gray-600 text-sm space-y-1">
-                  <li>• Innovative Mobile App Development</li>
-                  <li>• Seamless Backend Integration</li>
-                  <li>• Task management and retail systems</li>
-                  <li>• User-friendly interface design</li>
-                </ul>
+              <div className="space-y-8">
+                <div className="border-l-4 border-green-500 pl-6">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                    Freelance & Project-Based Flutter Developer
+                  </h3>
+                  <p className="text-green-600 font-medium mb-2">
+                    Remote · Client Projects
+                  </p>
+                  <p className="text-gray-600 mb-2">January 2024 – Present</p>
+                  <ul className="text-gray-600 text-sm space-y-1">
+                    <li>• End-to-end Flutter apps: social, travel, AI & e-commerce</li>
+                    <li>• Stripe, Socket.IO, Google Maps & Firebase integrations</li>
+                    <li>• Currently building LoopedIn with Clean Architecture + BLoC</li>
+                  </ul>
+                </div>
+                <div className="border-l-4 border-blue-500 pl-6">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                    Flutter Developer
+                  </h3>
+                  <p className="text-blue-600 font-medium mb-2">
+                    Terabit IT, Phase 7, Bahria Town, Rawalpindi
+                  </p>
+                  <p className="text-gray-600 mb-2">January 2024 – December 2025</p>
+                  <ul className="text-gray-600 text-sm space-y-1">
+                    <li>• Firebase & Laravel backend integrations</li>
+                    <li>• Task management, quizzes, and retail systems</li>
+                    <li>• Intuitive UI focused on usability and engagement</li>
+                  </ul>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -302,7 +335,7 @@ function About() {
             >
               <h3 className="text-lg font-semibold text-orange-800 mb-3">Specializations</h3>
               <div className="flex flex-wrap gap-2">
-                {["API Integration", "Payment Systems", "AI Integration", "NoCode Tools"].map((skill, index) => (
+                {["Stripe", "Socket.IO", "Google Maps", "AI Integration", "Sentry"].map((skill, index) => (
                   <span key={index} className="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded">
                     {skill}
                   </span>
@@ -347,7 +380,9 @@ function About() {
                   <img 
                     src={project.image} 
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className={`w-full h-full group-hover:scale-110 transition-transform duration-500 ${
+                      project.image.includes('loopedin') ? 'object-cover object-top' : 'object-cover'
+                    }`}
                     onError={(e) => {
                       e.target.style.display = 'none';
                       e.target.nextElementSibling.style.display = 'flex';
@@ -367,7 +402,9 @@ function About() {
                   
                   {/* Status Badge */}
                   <div className="absolute top-4 left-4">
-                    <span className="bg-green-500 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                    <span className={`text-white text-xs px-3 py-1 rounded-full font-semibold ${
+                      project.status === 'In Progress' ? 'bg-amber-500' : 'bg-green-500'
+                    }`}>
                       {project.status}
                     </span>
                   </div>
